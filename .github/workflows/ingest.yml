@@ -20,7 +20,7 @@ jobs:
           TODAY=$(date -u +%Y-%m-%d)
           python3 src/ingestion/data_collection_pipeline.py --sources gbfs_status carbon_national carbon_regional opensky_spain
           if [ ! -d "raw/gbfs_citibike/station_information/dt=$TODAY" ]; then
-            python3 collect_all.py --sources gbfs_info
+            python3 src/ingestion/data_collection_pipeline.py --sources gbfs_info
           fi
 
       - name: Commit collected raw snapshots

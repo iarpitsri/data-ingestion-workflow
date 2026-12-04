@@ -21,7 +21,7 @@ jobs:
           # Collect live status every 15m; fetch static gbfs_info & 30m carbon only at :00/:30
           MINUTE=$(date -u +%M)
           if [ "$MINUTE" -lt 15 ] || ([ "$MINUTE" -ge 30 ] && [ "$MINUTE" -lt 45 ]); then
-            python3 /src/ingestion/data_collection_pipeline.py --sources gbfs_status carbon_national carbon_regional opensky_spain
+            python3 src/ingestion/data_collection_pipeline.py --sources gbfs_status carbon_national carbon_regional opensky_spain
           else
             python3 src/ingestion/data_collection_pipeline.py --sources gbfs_status opensky_spain
           fi

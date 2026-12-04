@@ -23,11 +23,11 @@ jobs:
           if [ "$MINUTE" -lt 15 ] || ([ "$MINUTE" -ge 30 ] && [ "$MINUTE" -lt 45 ]); then
             python3 /src/ingestion/data_collection_pipeline.py --sources gbfs_status carbon_national carbon_regional opensky_spain
           else
-            python3 /src/ingestion/data_collection_pipeline.py --sources gbfs_status opensky_spain
+            python3 src/ingestion/data_collection_pipeline.py --sources gbfs_status opensky_spain
           fi
           # Fetch static station_information once per day around 00:00 UTC (or if missing)
           if [ ! -d "raw/gbfs_citibike/station_information" ] || [ "$(date -u +%H)" = "00" -a "$MINUTE" -lt 15 ]; then
-            python3 /src/ingestion/data_collection_pipeline.py --sources gbfs_info
+            python3 src/ingestion/data_collection_pipeline.py --sources gbfs_info
           fi
 
       - name: Commit collected raw snapshots

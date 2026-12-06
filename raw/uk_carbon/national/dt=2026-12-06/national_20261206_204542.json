@@ -1,0 +1,11 @@
+{ 
+  "data":[{ 
+    "from": "2026-12-06T20:00Z",
+    "to": "2026-12-06T20:30Z",
+    "intensity": {
+      "forecast": 247,
+      "actual": 245,
+      "index": "very high"
+    }
+  }]
+}

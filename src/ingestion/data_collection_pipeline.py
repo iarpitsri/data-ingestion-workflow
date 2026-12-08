@@ -61,7 +61,6 @@ def fetch_json_bytes(url: str, retries: int = 3, timeout: int = 30) -> bytes:
 
 def run_collection(sources: list[str], out_root: Path) -> None:
     now = datetime.now(timezone.utc)
-    dt_str = now.strftime("%Y-%m-%d")
     ts_str = now.strftime("%Y%m%d_%H%M%S")
 
     for name in sources:
@@ -71,7 +70,14 @@ def run_collection(sources: list[str], out_root: Path) -> None:
             print(f"[SKIP] No valid data saved for {name}")
             continue
 
-        target_dir = out_root / cfg["subdir"] / f"dt={dt_str}"
+        # Matches HDFS raw/ naming convention: raw/<source>/<dataset>/YYYY/MM/DD/
+        target_dir = (
+            out_root
+            / cfg["subdir"]
+            / now.strftime("%Y")
+            / now.strftime("%m")
+            / now.strftime("%d")
+        )
         target_dir.mkdir(parents=True, exist_ok=True)
         out_file = target_dir / f"{cfg['prefix']}_{ts_str}.json"
         out_file.write_bytes(payload)

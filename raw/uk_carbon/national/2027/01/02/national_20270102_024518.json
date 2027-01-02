@@ -1,0 +1,11 @@
+{ 
+  "data":[{ 
+    "from": "2027-01-02T02:00Z",
+    "to": "2027-01-02T02:30Z",
+    "intensity": {
+      "forecast": 88,
+      "actual": 83,
+      "index": "moderate"
+    }
+  }]
+}
